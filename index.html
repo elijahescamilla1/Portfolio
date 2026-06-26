@@ -27,6 +27,43 @@
   ::selection { background: #13294b; color: #fff; }
   @keyframes ee-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
   a { text-decoration: none; }
+
+  /* ===== MOBILE RESPONSIVE FIXES ===== */
+  @media (max-width: 700px) {
+    /* Force every grid layout (project rows, "What I Bring" cards, image grids) to stack on phones */
+    [style*="grid-template-columns"] {
+      grid-template-columns: 1fr !important;
+    }
+
+    /* Neutralize leftover fixed pixel widths/heights from the editor that overflow narrow screens */
+    p[style*="width:"], b[style*="width:"] {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+    }
+
+    /* The "Why This Matters" heading was locked at a fixed 46px size — make it responsive */
+    b[style*="font-size: 46px"] {
+      font-size: clamp(28px, 8vw, 46px) !important;
+      line-height: 1.15 !important;
+    }
+
+    /* Header nav was overflowing off the right edge on phones */
+    header > div:first-child {
+      padding: 0 14px !important;
+    }
+    header nav {
+      gap: 8px !important;
+    }
+    header nav a {
+      font-size: 9px !important;
+      padding: 6px 7px !important;
+      letter-spacing: 0.05em !important;
+    }
+    header a span:nth-child(2) {
+      display: none !important; /* hide "Elijah Escamilla" text, keep the "EE" badge, to free up room for nav links */
+    }
+  }
 </style>
 </helmet>
 
